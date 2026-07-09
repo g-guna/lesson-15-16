@@ -6,41 +6,89 @@
 </head>
 <body>
 
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">Student List App</a>
+        <a class="nav-link text-white" href="/addStudent">Add New Student</a>
+    </div>
+</nav>
+
 <div class="container mt-5">
 
-<h2 class="text-center mb-4">Update Student</h2>
+    <h2 class="text-center mb-4">Update Student</h2>
 
-<form action="/updateStudent/<%= student.studentid %>" method="POST" class="w-25 mx-auto">
+    <form
+        action="/updateStudent/<%= student.studentid %>"
+        method="POST"
+        enctype="multipart/form-data"
+        class="w-25 mx-auto">
 
-    <div class="mb-3">
-        <label>Student Name</label>
-        <input type="text" name="name" class="form-control" value="<%= student.name %>" required>
-    </div>
+        <div class="mb-3">
+            <label class="form-label">Student Name</label>
+            <input
+                type="text"
+                name="name"
+                class="form-control"
+                value="<%= student.name %>"
+                required>
+        </div>
 
-    <div class="mb-3">
-        <label>D.O.B</label>
-        <input type="date" name="dob" class="form-control" value="<%= student.dob.toISOString().split('T')[0] %>" required>
-    </div>
+        <div class="mb-3">
+            <label class="form-label">D.O.B</label>
+            <input
+                type="date"
+                name="dob"
+                class="form-control"
+                value="<%= student.dob.toISOString().split('T')[0] %>"
+                required>
+        </div>
 
-    <div class="mb-3">
-        <label>Contact</label>
-        <input type="text" name="contact" class="form-control" value="<%= student.contact %>" required>
-    </div>
+        <div class="mb-3">
+            <label class="form-label">Contact</label>
+            <input
+                type="text"
+                name="contact"
+                class="form-control"
+                value="<%= student.contact %>"
+                required>
+        </div>
 
-    <div class="mb-3">
-        <label>Image</label>
-        <input type="text" name="image" class="form-control" value="<%= student.image %>" required>
-    </div>
+        <input
+            type="hidden"
+            name="currentImage"
+            value="<%= student.image %>">
 
-    <img src="/images/<%= student.image %>" width="150">
+        <div class="mb-3 text-center">
+            <label class="form-label">Current Photo</label>
+            <br>
+            <img
+                src="/images/<%= student.image %>"
+                width="150"
+                class="img-thumbnail">
+        </div>
 
-    <br><br>
+        <div class="mb-3">
+            <label class="form-label">New Photo</label>
+            <input
+                type="file"
+                name="image"
+                accept="image/*"
+                class="form-control">
+        </div>
 
-    <button class="btn btn-secondary w-100">
-        Update Student
-    </button>
+        <button
+            type="submit"
+            class="btn btn-secondary w-100">
+            Update Student
+        </button>
 
-</form>
+        <br><br>
+
+        <a href="/" class="btn btn-dark w-100">
+            Cancel
+        </a>
+
+    </form>
 
 </div>
 

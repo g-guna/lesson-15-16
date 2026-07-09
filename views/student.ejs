@@ -6,25 +6,48 @@
 </head>
 <body>
 
-<div class="container mt-5 text-center">
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">Student List App</a>
+        <a class="nav-link text-white" href="/addStudent">Add New Student</a>
+    </div>
+</nav>
 
-<h2><%= student.name %></h2>
+<div class="container mt-5">
 
-<img src="/images/<%= student.image %>" width="200">
+    <h2 class="text-center mb-4">
+        Student Details
+    </h2>
 
-<p><strong>Student ID:</strong> <%= student.studentid %></p>
+    <div class="text-center">
 
-<p><strong>DOB:</strong>
-<%= new Date(student.dob).toDateString() %>
-</p>
+        <img
+            src="/images/<%= student.image %>"
+            width="200"
+            class="img-thumbnail mb-3">
 
-<p><strong>Contact:</strong>
-<%= student.contact %>
-</p>
+        <h3><%= student.name %></h3>
 
-<a href="/" class="btn btn-dark">
-Back
-</a>
+        <p>
+            <strong>Student ID:</strong>
+            <%= student.studentid %>
+        </p>
+
+        <p>
+            <strong>D.O.B:</strong>
+            <%= new Date(student.dob).toDateString() %>
+        </p>
+
+        <p>
+            <strong>Contact:</strong>
+            <%= student.contact %>
+        </p>
+
+        <a href="/" class="btn btn-dark">
+            Back
+        </a>
+
+    </div>
 
 </div>
 

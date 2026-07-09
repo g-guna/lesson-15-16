@@ -9,40 +9,65 @@
 <nav class="navbar navbar-dark bg-dark">
     <div class="container-fluid">
         <a class="navbar-brand" href="/">Student List App</a>
-        <a class="nav-link text-white" href="/addStudent">Add new student</a>
+        <a class="nav-link text-white" href="/addStudent">Add New Student</a>
     </div>
 </nav>
 
 <div class="container mt-5">
+
     <h2 class="text-center mb-4">Add New Student</h2>
 
-    <form action="/addStudent" method="POST" class="w-25 mx-auto">
+    <form
+        action="/addStudent"
+        method="POST"
+        enctype="multipart/form-data"
+        class="w-25 mx-auto">
 
         <div class="mb-3">
-            <label>Student Name</label>
-            <input type="text" name="name" class="form-control" required>
+            <label class="form-label">Student Name</label>
+            <input
+                type="text"
+                name="name"
+                class="form-control"
+                required>
         </div>
 
         <div class="mb-3">
-            <label>D.O.B</label>
-            <input type="date" name="dob" class="form-control" required>
+            <label class="form-label">D.O.B</label>
+            <input
+                type="date"
+                name="dob"
+                class="form-control"
+                required>
         </div>
 
         <div class="mb-3">
-            <label>Contact</label>
-            <input type="text" name="contact" class="form-control" required>
+            <label class="form-label">Contact</label>
+            <input
+                type="text"
+                name="contact"
+                class="form-control"
+                required>
         </div>
 
-        <div class="mb-3">
-            <label>Image</label>
-            <input type="text" name="image" class="form-control" required>
+        <div class="mb-4">
+            <label class="form-label">Student Photo</label>
+            <input
+                type="file"
+                name="image"
+                accept="image/*"
+                class="form-control"
+                required>
         </div>
 
-        <button type="submit" class="btn btn-secondary w-100">
+        <button
+            type="submit"
+            class="btn btn-secondary w-100">
             Add Student
         </button>
 
     </form>
+
 </div>
 
 </body>
